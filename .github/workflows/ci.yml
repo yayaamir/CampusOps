@@ -1,0 +1,45 @@
+name: CI - tests et build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Installer, tester et construire
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du depot
+        uses: actions/checkout@v7
+
+      - name: Installer Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Installer les dependances du lockfile
+        run: npm ci
+
+      - name: Executer les tests et la couverture
+        run: npm run test:coverage
+
+      - name: Construire l'application
+        run: npm run build
+
+      - name: Verifier le demarrage de l'artefact
+        run: npm run smoke
+
+      - name: Publier l'artefact de build
+        uses: actions/upload-artifact@v7
+        with:
+          name: campusops-dist-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

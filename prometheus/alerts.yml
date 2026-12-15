@@ -1,0 +1,11 @@
+groups:
+  - name: campusops-alerts
+    rules:
+      - alert: CampusOpsTargetDown
+        expr: up{job="campusops"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CampusOps ne répond plus à Prometheus"
+          description: "La cible campusops est indisponible depuis plus d'une minute."

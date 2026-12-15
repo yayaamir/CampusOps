@@ -1,0 +1,16 @@
+name: campusops-production
+services:
+  app:
+    image: ${IMAGE_NAME:?Définir IMAGE_NAME}:${IMAGE_TAG:?Définir IMAGE_TAG}
+    environment:
+      PORT: "3000"
+      NODE_ENV: "production"
+      APP_VERSION: ${IMAGE_TAG}
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 3s
+      retries: 3

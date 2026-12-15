@@ -1,0 +1,19 @@
+{
+  "name": "campusops",
+  "version": "1.0.0",
+  "description": "Application pédagogique pour apprendre la chaîne DevOps de bout en bout",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node dist/server.mjs",
+    "dev": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:coverage": "node --test --experimental-test-coverage tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "verify": "npm run test && npm run build"
+  }
+}
